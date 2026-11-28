@@ -342,4 +342,12 @@ Copy a row per attempt. Status: **C** clean, **H** hinted, **F** failed.
 
 | Date | Task | Status | Time | Mistake or insight |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-11-27 | algo 058 bracket validator | C | | |
+| 2026-11-27 | algo 060 path normalizer | C | | |
+| 2026-11-27 | meta 001 valid palindrome II | H | | Helper loop never moved `l`/`r`, so it hung; every loop must advance on every path |
+| 2026-11-27 | meta 002 min remove to make valid | | | |
+| 2026-11-28 | meta 003 min add to make valid | | | |
+| 2026-11-28 | meta 004 valid word abbreviation | H | | Read `abbr[i]` instead of `abbr[j]`; with two pointers, index each string with its own pointer |
+| 2026-11-28 | meta 005 custom sort string | | | |
+| 2026-11-28 | meta 006 group shifted strings | | | |
+| 2026-11-28 | meta 007 add strings and binary | | | |
