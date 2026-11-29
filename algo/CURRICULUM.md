@@ -351,3 +351,7 @@ Copy a row per attempt. Status: **C** clean, **H** hinted, **F** failed.
 | 2026-11-28 | meta 005 custom sort string | | | |
 | 2026-11-28 | meta 006 group shifted strings | | | |
 | 2026-11-28 | meta 007 add strings and binary | | | |
+| 2026-11-29 | meta 008 maximum swap | | | |
+| 2026-11-29 | meta 009 next permutation | | | |
+| 2026-11-29 | meta 010 pow(x, n) | | | |
+| 2026-11-29 | meta 011 subarray sum equals k | | | |
