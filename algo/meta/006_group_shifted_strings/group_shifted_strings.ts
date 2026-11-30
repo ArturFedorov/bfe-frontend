@@ -2,14 +2,15 @@
 export function groupStrings(strings: string[]): string[][] {
   const groups = new Map<string, string[]>();
 
-  for (const str of strings) {
-    let key = '';
-    for (let i = 1; i < str.length; i++) {
-      key += ((str.charCodeAt(i) - str.charCodeAt(i - 1) + 26) % 26) + ',';
+  for (const s of strings) {
+    const diffs: number[] = [];
+
+    for (let i = 1; i < s.length; i++) {
+      diffs.push((s.charCodeAt(i) - s.charCodeAt(i - 1) + 26) % 26);
     }
-    const g = groups.get(key);
-    if (g) g.push(str);
-    else groups.set(key, [str]);
+    const key = diffs.join(',');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(s);
   }
 
   return [...groups.values()];

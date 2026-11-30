@@ -1,15 +1,16 @@
 /** Returns the largest number obtainable by swapping two digits of `num` at most once. */
 export function maximumSwap(num: number): number {
-  const split = String(num).split('');
+  const d = String(num).split('').map(Number);
   const last = new Array(10).fill(-1);
 
-  split.forEach((ch, i) => (last[+ch] = i));
+  d.forEach((x, i) => (last[x] = i));
 
-  for (let i = 0; i < split.length; i++) {
-    for (let k = 9; k > +split[i]; k--) {
-      if (last[k] > i) {
-        [split[i], split[last[k]]] = [split[last[k]], split[i]];
-        return Number(split.join(''));
+  for (let i = 0; i < d.length; i++) {
+    for (let x = 9; x > d[i]; x--) {
+      if (last[x] > i) {
+        [d[i], d[last[x]]] = [d[last[x]], d[i]];
+
+        return Number(d.join(''));
       }
     }
   }

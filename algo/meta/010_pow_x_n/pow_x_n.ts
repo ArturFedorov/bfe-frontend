@@ -5,12 +5,12 @@ export function myPow(x: number, n: number): number {
     n = -n;
   }
 
-  const half = (num: number): number => {
+  const pow = (num: number): number => {
     if (num === 0) return 1;
 
-    const h = half(Math.floor(num / 2));
-    return num % 2 === 0 ? h * h : h * h * x;
+    const half = pow(Math.floor(num / 2));
+    return num % 2 === 0 ? half * half : half * half * x;
   };
 
-  return half(n);
+  return pow(n);
 }

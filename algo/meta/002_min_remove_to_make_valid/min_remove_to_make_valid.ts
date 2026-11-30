@@ -1,7 +1,7 @@
 /** Removes the minimum number of parentheses so that `s` becomes valid. */
 export function minRemoveToMakeValid(s: string): string {
   const chars = s.split('');
-  const stack: number[] = [];
+  let stack: number[] = [];
 
   for (let i = 0; i < chars.length; i++) {
     if (chars[i] === '(') {
@@ -12,7 +12,7 @@ export function minRemoveToMakeValid(s: string): string {
     }
   }
 
-  for (const i of stack) chars[i] = '';
+  stack.forEach((i) => (chars[i] = ''));
 
   return chars.join('');
 }

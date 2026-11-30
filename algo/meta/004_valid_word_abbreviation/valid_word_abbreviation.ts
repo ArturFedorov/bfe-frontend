@@ -10,7 +10,7 @@ export function validWordAbbreviation(word: string, abbr: string): boolean {
 
       let num = 0;
       while (j < abbr.length && abbr[j] >= '0' && abbr[j] <= '9') {
-        num = num * 10 + (abbr.charCodeAt(j) - 48);
+        num = num * 10 + Number(abbr[j]);
         j++;
       }
 
