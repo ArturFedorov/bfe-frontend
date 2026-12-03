@@ -355,3 +355,16 @@ Copy a row per attempt. Status: **C** clean, **H** hinted, **F** failed.
 | 2026-11-29 | meta 009 next permutation | | | |
 | 2026-11-29 | meta 010 pow(x, n) | | | |
 | 2026-11-29 | meta 011 subarray sum equals k | | | |
+| 2026-12-03 | meta 012 continuous subarray sum |  | | |
+| 2026-12-03 | meta 013 random pick with weight |  | | |
+| 2026-12-03 | meta 014 sparse vector dot product |  | | |
+| 2026-12-03 | meta 015 buildings with an ocean view |  | | |
+| 2026-12-03 | meta 016 max consecutive ones III |  | | |
+| 2026-12-03 | meta 017 insert delete getRandom O(1) | H | | Map stored `length` instead of `length - 1`, and deleted the index instead of the value; write the map's contract first |
+| 2026-12-03 | meta 018 diagonal traverse |  | | |
+| 2026-12-03 | meta 019 find peak element |  | | |
+| 2026-12-03 | meta 020 kth missing positive |  | | |
+| 2026-12-03 | meta 021 first and last position |  | | |
+| 2026-12-03 | meta 022 search in rotated array |  | | |
+| 2026-12-03 | meta 023 kth largest element |  | | |
+| 2026-12-03 | meta 024 k closest points |  | | |
