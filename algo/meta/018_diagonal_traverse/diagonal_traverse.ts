@@ -1,5 +1,22 @@
 /** Returns the elements of `mat` in zig-zag diagonal order. */
 export function findDiagonalOrder(mat: number[][]): number[] {
-  // TODO: implement
-  throw new Error('Not implemented');
+  const m = mat.length;
+  if (m === 0) return [];
+
+  const n = mat[0].length;
+  const output: number[] = [];
+
+  for (let d = 0; d <= m + n - 2; d++) {
+    if (d % 2 === 0) {
+      let r = Math.min(d, m - 1);
+      let c = d - r;
+      while (r >= 0 && c < n) output.push(mat[r--][c++]);
+    } else {
+      let c = Math.min(d, n - 1);
+      let r = d - c;
+      while (c >= 0 && r < m) output.push(mat[r++][c--]);
+    }
+  }
+
+  return output;
 }
