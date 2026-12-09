@@ -6,6 +6,20 @@ export function rangeSumBST(
   low: number,
   high: number,
 ): number {
-  // TODO: implement
-  throw new Error('Not implemented');
+  if (!root) return 0;
+
+  let sum = 0;
+  const stack: TreeNode[] = [root];
+
+  while (stack.length > 0) {
+    const node = stack.pop()!;
+    const { val } = node;
+
+    if (val >= low && val <= high) sum += val;
+
+    if (val > low && node.left) stack.push(node.left);
+    if (val < high && node.right) stack.push(node.right);
+  }
+
+  return sum;
 }
