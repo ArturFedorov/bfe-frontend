@@ -9,6 +9,13 @@ export class ParentNode {
 
 /** Returns the lowest common ancestor of `p` and `q` using parent pointers. */
 export function lowestCommonAncestor(p: ParentNode, q: ParentNode): ParentNode {
-  // TODO: implement
-  throw new Error('Not implemented');
+  let left: ParentNode | null = p;
+  let right: ParentNode | null = q;
+
+  while (left !== right) {
+    left = left?.parent ? left.parent : q;
+    right = right?.parent ? right.parent : p;
+  }
+
+  return left;
 }
