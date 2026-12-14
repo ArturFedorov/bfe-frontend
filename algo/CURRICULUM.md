@@ -1,10 +1,12 @@
 # Algorithms — Learning and Solving Plan
 
 **Goal:** pass a LeetCode-style round (Meta: two Mediums in about 40 minutes, often without running
-the code) by recognising the pattern fast, writing a correct first draft, and proving it by hand.
+the code; Google: one Medium/Hard with follow-ups in about 45 minutes, written in a doc) by
+recognising the pattern fast, writing a correct first draft, and proving it by hand.
 
-**Material:** `algo/001–090` (scenario-framed classics, see `TASKS.md`) and `algo/meta/001–047`
-(LeetCode-framed Meta favourites). Every folder has `README.md`, a stub, a test suite and a
+**Material:** `algo/001–090` (scenario-framed classics, see `TASKS.md`), `algo/meta/001–047`
+(LeetCode-framed Meta favourites) and `algo/google/001–053` (Google favourites not covered by the
+other two). Every folder has `README.md`, a stub, a test suite and a
 `solution.ts`. Run one task with `npx jest algo/<folder>`.
 
 This plan has five parts: **how to solve one problem**, **how to recognise the pattern**, **the
@@ -45,8 +47,9 @@ duplicates, negative numbers, and that you return in every branch.
 | Contiguous subarray or substring, "longest/shortest with condition" | Sliding window (grow right, shrink left) | algo 012–015; meta 016 |
 | Subarray **sum** equals or divisible by k, negatives allowed | Prefix sum + hash map of seen sums | meta 011, 012 |
 | Many range queries, or weighted random | Prefix sums (+ binary search) | meta 013 |
-| Sorted, or "minimum value that works" / monotonic yes-no | Binary search (on index or on the answer) | meta 019–022 |
-| "k largest / k closest / k most frequent", merge k sorted | Heap of size k, or quickselect | meta 023–026 |
+| Sorted, or "minimum value that works" / monotonic yes-no | Binary search (on index or on the answer) | meta 019–022; google 019–021 |
+| "k largest / k closest / k most frequent", merge k sorted | Heap of size k, or quickselect | meta 023–026; google 024–027 |
+| Running median, "middle of a stream" | Two heaps (max-heap low half, min-heap high half) | google 029 |
 | Matching brackets, nested structure, undo, "previous smaller/greater" | Stack, monotonic stack | algo 058, 060, 063, 064; meta 002, 003 |
 | Max or min over a moving window | Monotonic deque | algo 065 |
 | Intervals, meetings, overlaps | Sort by start, then sweep | algo 024–031 |
@@ -54,13 +57,22 @@ duplicates, negative numbers, and that you return in every branch.
 | Tree: by level, by column, closest to root | BFS with a queue | algo 034, 039; meta 030 |
 | BST | Use the order: in-order is sorted, prune by range | meta 032, 034, 036 |
 | Grid, islands, flood fill | DFS/BFS on implicit graph, mark visited | algo 045; meta 041 |
-| Shortest path, unweighted | BFS (level = distance) | algo 046, 050; meta 038 |
-| Dependencies, prerequisites, ordering | Topological sort (Kahn or DFS colours) | algo 051–057 |
-| Groups that merge, "connected" equivalence | Union-find | meta 040 |
+| Shortest path, unweighted | BFS (level = distance) | algo 046, 050; meta 038; google 014 |
+| Shortest path with **weights** | Dijkstra (min-heap of `[dist, node]`, skip stale entries) | google 018 |
+| Dependencies, prerequisites, ordering | Topological sort (Kahn or DFS colours) | algo 051–057; google 015 |
+| Groups that merge, "connected" equivalence, "which edge makes a cycle" | Union-find | meta 040; google 017 |
+| Ratios or conversions between variables | Weighted graph, DFS/BFS multiplying edges | google 016 |
 | Copy a structure with pointers | Map from old node to new node | meta 027, 039 |
-| "All combinations / subsets / permutations" | Backtracking (choose, explore, unchoose) | meta 043–045, 047 |
-| "Can it be split / how many ways", overlapping subproblems | DP (memoised recursion first, then table) | meta 046 |
-| Design a class with O(1) operations | Map + array, or Map + linked list | algo 089; meta 017 |
+| "All combinations / subsets / permutations", boards | Backtracking (choose, explore, unchoose) | meta 043–045, 047; google 038–042 |
+| Many words, prefixes, autocomplete, "search with `.`" | Trie | google 034–037 |
+| "Can it be split / how many ways", overlapping subproblems | DP (memoised recursion first, then table) | meta 046; google 043–046 |
+| Longest increasing / chain | DP over sorted order, or patience sorting for O(n log n) | google 047, 048 |
+| Grid paths, "longest path in a matrix" | Grid DP, or memoised DFS | google 044, 049 |
+| Two strings with `.` `*` `?` | 2-D string DP `dp[i][j]` | google 051, 052 |
+| "Burst / merge / split a range" | Interval DP over lengths | google 053 |
+| Non-overlapping jobs for max profit | Sort by end + binary search + DP | google 050 |
+| Design a class with O(1) operations | Map + array, or Map + linked list | algo 089; meta 017; google 028 |
+| Versioned values ("value at snapshot k") | Per-key history + binary search | google 031 |
 
 ---
 
@@ -175,6 +187,35 @@ const dfs = (start: number) => {
 dfs(0);
 ```
 
+```ts
+// Dijkstra — weighted shortest paths from src (uses the MinHeap above)
+const dist = new Array(n).fill(Infinity);
+dist[src] = 0;
+const heap = new MinHeap<[number, number]>((a, b) => a[0] < b[0]);
+heap.push([0, src]);
+while (heap.size > 0) {
+  const [d, u] = heap.pop()!;
+  if (d > dist[u]) continue; // stale entry
+  for (const [v, w] of adj[u]) {
+    if (d + w < dist[v]) { dist[v] = d + w; heap.push([dist[v], v]); }
+  }
+}
+```
+
+```ts
+// Trie
+class TrieNode { children = new Map<string, TrieNode>(); end = false; }
+const root = new TrieNode();
+const insert = (word: string) => {
+  let node = root;
+  for (const ch of word) {
+    if (!node.children.has(ch)) node.children.set(ch, new TrieNode());
+    node = node.children.get(ch)!;
+  }
+  node.end = true;
+};
+```
+
 Also know: DFS on a tree returning a value (height, sum), iterative in-order with a stack,
 Kahn's topological sort, monotonic stack ("next greater"), and merging two sorted lists.
 
@@ -223,6 +264,7 @@ A sequence, not a calendar. Move on when the stage's exit check passes.
 | --- | --- | --- | --- |
 | A | Turn the LeetCode classics you already solved into interview speed | 19 tasks, 20 min each | 15 of 19 clean |
 | B | Close the Meta gaps topic by topic | 47 tasks in `algo/meta/` | Each topic: every task clean once; you can name each pattern from the title |
+| B2 | Close the Google gaps (DP, tries, Dijkstra, design, Hards) | 53 tasks in `algo/google/` | Same as B; do it before C only when a Google loop is scheduled |
 | C | Practise the real format: two problems, 40 minutes | At least 10 pairs | 8 of the last 10 pairs both correct in time |
 | D | Peak for the interview, no new material | 7 days | Every hinted/failed task clean twice |
 
@@ -304,6 +346,68 @@ The repo tasks use scenario names; the LeetCode column says which classic each o
 | DP | meta 046 word break | 139 | Medium | Prefix DP or memoised DFS |
 | Backtracking | meta 047 remove invalid parentheses | 301 | Hard | BFS by removals, or counted DFS |
 
+### Stage B2 — Google gaps (`algo/google/`, Easy first within each topic)
+
+Google favourites that `algo/` and `algo/meta/` don't already cover (from `bfe-go/leetcode/GOOGLE.md`
+plus frequently reported extras). Google's coding round is usually one Medium/Hard with follow-ups,
+so expect more DP and harder variants than at Meta.
+
+| Topic | Task | LeetCode | Difficulty | Pattern |
+| --- | --- | --- | --- | --- |
+| Arrays | google 004 product of array except self | 238 | Medium | Prefix and suffix products |
+| Arrays | google 003 longest consecutive sequence | 128 | Medium | Set, start only at run beginnings |
+| Arrays | google 005 subarray sums divisible by k | 974 | Medium | Prefix mod counts (normalise negatives) |
+| Arrays | google 006 bulls and cows | 299 | Medium | Counting |
+| Arrays | google 001 first missing positive | 41 | Hard | Place each value at its index |
+| Arrays | google 002 trapping rain water | 42 | Hard | Two pointers with running maxima |
+| Strings | google 007 longest palindromic substring | 5 | Medium | Expand around centre |
+| Strings | google 008 find all anagrams in a string | 438 | Medium | Fixed window + counts |
+| Strings | google 009 next closest time | 681 | Medium | Enumerate from allowed digits |
+| Linked lists | google 010 reverse nodes in k-group | 25 | Hard | Reverse sublists in place |
+| Trees | google 011 validate BST | 98 | Medium | DFS with (low, high) bounds |
+| Trees | google 012 LCA of a BST | 235 | Medium | Walk down by value |
+| Trees | google 013 flip equivalent trees | 951 | Medium | Recursion with two match options |
+| Graphs | google 016 evaluate division | 399 | Medium | Weighted graph traversal |
+| Graphs | google 017 redundant connection | 684 | Medium | Union-find |
+| Graphs | google 018 network delay time | 743 | Medium | Dijkstra |
+| Graphs | google 014 word ladder | 127 | Hard | BFS over word neighbours |
+| Graphs | google 015 alien dictionary | 269 | Hard | Build edges + topological sort |
+| Binary search | google 019 find min in rotated array | 153 | Medium | Compare mid with right |
+| Binary search | google 020 split array largest sum | 410 | Hard | Search on the answer + greedy check |
+| Binary search | google 021 median of two sorted arrays | 4 | Hard | Partition search on the smaller array |
+| Greedy | google 022 hand of straights | 846 | Medium | Sorted counts, start from smallest |
+| Greedy | google 023 car fleet | 853 | Medium | Sort by position, compare arrival times |
+| Heaps | google 024 task scheduler | 621 | Medium | Count the most frequent task |
+| Heaps | google 025 meeting rooms III | 2402 | Hard | Two heaps: free rooms, busy rooms |
+| Heaps | google 026 min cost to hire k workers | 857 | Hard | Sort by ratio + max-heap of quality |
+| Design | google 027 kth largest in a stream | 703 | Easy | Size-k min-heap |
+| Design | google 028 design HashMap | 706 | Easy | Buckets + chaining |
+| Design | google 030 flatten nested list iterator | 341 | Medium | Lazy stack |
+| Design | google 031 snapshot array | 1146 | Medium | Per-index history + binary search |
+| Design | google 032 detect squares | 2013 | Medium | Point counts, enumerate diagonals |
+| Design | google 029 find median from data stream | 295 | Hard | Two heaps |
+| Design | google 033 in-memory file system | 588 | Hard | Trie of path segments |
+| Design | google 034 search autocomplete system | 642 | Hard | Trie + top-3 by count |
+| Tries | google 035 implement trie | 208 | Medium | Trie |
+| Tries | google 036 add and search words | 211 | Medium | Trie + DFS on `.` |
+| Tries | google 037 word search II | 212 | Hard | Trie-guided grid DFS with pruning |
+| Backtracking | google 038 combination sum | 39 | Medium | Reuse allowed, start index |
+| Backtracking | google 039 word search | 79 | Medium | Grid DFS, mark and unmark |
+| Backtracking | google 042 generate parentheses | 22 | Medium | Open/close counts |
+| Backtracking | google 040 N-Queens | 51 | Hard | Column and diagonal sets |
+| Backtracking | google 041 robot room cleaner | 489 | Hard | DFS with relative directions + backtrack move |
+| DP | google 043 jump game | 55 | Medium | Greedy furthest reach |
+| DP | google 044 unique paths | 62 | Medium | Grid DP |
+| DP | google 045 house robber | 198 | Medium | Take or skip |
+| DP | google 046 coin change | 322 | Medium | Unbounded knapsack |
+| DP | google 047 longest increasing subsequence | 300 | Medium | Patience sorting |
+| DP | google 048 longest string chain | 1048 | Medium | Sort by length + predecessor map |
+| DP | google 049 longest increasing path in a matrix | 329 | Hard | Memoised DFS |
+| DP | google 050 maximum profit in job scheduling | 1235 | Hard | Sort by end + binary search |
+| DP | google 051 regular expression matching | 10 | Hard | 2-D string DP |
+| DP | google 052 wildcard matching | 44 | Hard | 2-D string DP |
+| DP | google 053 burst balloons | 312 | Hard | Interval DP (last balloon burst) |
+
 ### Stage C — Timed pairs (40 minutes, no running code until both are dry-run)
 
 Each pair mixes a task you have seen with one from a different topic, so you can't guess the
@@ -321,6 +425,10 @@ pattern in advance. Do them in order, then repeat with your own shuffles.
 | 8 | meta 016 max consecutive ones III | meta 027 copy random list |
 | 9 | meta 022 search rotated array | meta 035 all nodes distance k |
 | 10 | algo 015 minimum window | meta 024 k closest points |
+| 11 (Google) | google 011 validate BST | google 046 coin change |
+| 12 (Google) | google 017 redundant connection | google 020 split array largest sum |
+| 13 (Google) | google 008 find all anagrams | google 018 network delay time |
+| 14 (Google) | google 036 add and search words | google 050 job scheduling |
 
 ### Stage D — The last week
 
