@@ -1,4 +1,4 @@
-const MAP: Record<string, string> = {
+const LETTERS: Record<string, string> = {
   '2': 'abc',
   '3': 'def',
   '4': 'ghi',
@@ -11,25 +11,24 @@ const MAP: Record<string, string> = {
 
 /** Returns every letter string a phone-keypad digit sequence (2-9) could spell. */
 export function letterCombinations(digits: string): string[] {
-  if (digits === '') return [];
+  if (digits.length === 0) return [];
 
-  const results: string[] = [];
+  const result: string[] = [];
   const current: string[] = [];
 
-  function helper(index: number): void {
+  function backtrack(index: number): void {
     if (current.length === digits.length) {
-      results.push(current.join(''));
+      result.push(current.join(''));
       return;
     }
 
-    for (const letter of MAP[digits[index]]) {
+    for (const letter of LETTERS[digits[index]]) {
       current.push(letter);
-      helper(index + 1);
+      backtrack(index + 1);
       current.pop();
     }
   }
 
-  helper(0);
-
-  return results;
+  backtrack(0);
+  return result;
 }

@@ -1,11 +1,12 @@
 /** Returns every permutation of a list of distinct integers. */
 export function permute(nums: number[]): number[][] {
-  const result: number[][] = [];
-  const current: number[] = [];
+  let result: number[][] = [];
+  let current: number[] = [];
+
   const seen = new Set<number>();
 
-  function helper() {
-    if (current.length === nums.length) {
+  function backtrack() {
+    if (nums.length === current.length) {
       result.push([...current]);
       return;
     }
@@ -13,16 +14,17 @@ export function permute(nums: number[]): number[][] {
     for (const num of nums) {
       if (seen.has(num)) continue;
 
-      seen.add(num);
       current.push(num);
-      helper();
+      seen.add(num);
+
+      backtrack();
 
       current.pop();
       seen.delete(num);
     }
   }
 
-  helper();
+  backtrack();
 
   return result;
 }
