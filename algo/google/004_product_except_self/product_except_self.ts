@@ -1,5 +1,21 @@
 /** Returns, for each index, the product of all other elements (no division). */
 export function productExceptSelf(nums: number[]): number[] {
-  // TODO: implement
-  throw new Error('Not implemented');
+  const n = nums.length;
+  const result: number[] = new Array(n);
+
+  let leftProduct = 1;
+
+  for (let i = 0; i < n; i++) {
+    result[i] = leftProduct;
+    leftProduct *= nums[i];
+  }
+
+  let rightProduct = 1;
+
+  for (let j = n - 1; j >= 0; j--) {
+    result[j] *= rightProduct;
+    rightProduct *= nums[j];
+  }
+
+  return result;
 }
