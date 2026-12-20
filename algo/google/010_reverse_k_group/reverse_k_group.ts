@@ -5,6 +5,30 @@ export function reverseKGroup(
   head: ListNode | null,
   k: number,
 ): ListNode | null {
-  // TODO: implement
-  throw new Error('Not implemented');
+  let count = 0;
+  for (let node = head; node !== null; node = node.next) {
+    count++;
+  }
+
+  const blocks = Math.floor(count / k);
+
+  const dummy = new ListNode(0);
+  dummy.next = head;
+
+  let prev: ListNode = dummy;
+
+  for (let i = 0; i < blocks; i++) {
+    const curr = prev.next!;
+
+    for (let j = 1; j < k; j++) {
+      const next = curr.next!;
+      curr.next = next.next!;
+      next.next = prev.next!;
+      prev.next = next;
+    }
+
+    prev = curr;
+  }
+
+  return dummy.next;
 }

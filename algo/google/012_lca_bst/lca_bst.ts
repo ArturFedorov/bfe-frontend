@@ -6,6 +6,13 @@ export function lowestCommonAncestor(
   p: TreeNode,
   q: TreeNode,
 ): TreeNode {
-  // TODO: implement
-  throw new Error('Not implemented');
+  const lo = Math.min(p.val, q.val);
+  const hi = Math.max(p.val, q.val);
+  let node = root;
+
+  while (true) {
+    if (hi < node.val) node = node.left as TreeNode;
+    else if (lo > node.val) node = node.right as TreeNode;
+    else return node;
+  }
 }
