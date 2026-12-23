@@ -12,11 +12,11 @@ back in the queue for a redo a week later. Status of every task: run its suite (
 **Algo track.** Blocks 1–5 each carry an algo table covering the same seven topics (arrays/hashing, sliding window and
 two pointers, intervals, stacks/queues, trees, graphs, async). Difficulty climbs block to block: Block 1 is Very Easy/Easy
 (the Netflix bar), Block 2 Easy/Medium, Block 3 Medium, Block 4 Medium/Hard, Block 5 Hard, Block 6 is timed redos. Take
-one or two algo tasks per sitting next to the build. Every `algo/` folder has a `solution.ts` reference — open it only
-after the suite is green or after a 25-minute stall. All `algo/` stubs were reset to blank on 2026-11-20.
+one or two algo tasks per sitting next to the build. Every `algo/general/` folder has a `solution.ts` reference — open it only
+after the suite is green or after a 25-minute stall. All `algo/general/` stubs were reset to blank on 2026-11-20.
 
 **Where things live**
-- `algo/<NNN>_*` — pure TS (`algo/TASKS.md`: Topics 1–8 DSA, 9 async, 10 marketing utilities)
+- `algo/general/<NNN>_*` ("algo NNN" in this plan) — pure TS (`algo/TASKS.md`: Topics 1–8 DSA, 9 async, 10 marketing utilities)
 - `frontend/javascript_utilities`, `frontend/async_patterns`, `frontend/dom_and_browser` — JS fundamentals
 - `frontend/faang_questions/react/<NNN>_*` — React tasks; `react/apple-loop-deep-coding-tasks.md` is the catalog for 074–111
 - `frontend/react_apps/campaign_studio` — multi-evening project; milestone 1 given, you build 2–7

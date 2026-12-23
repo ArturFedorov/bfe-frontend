@@ -12,6 +12,7 @@ export function isValidBST(root: TreeNode | null): boolean {
     const [node, low, high] = stack.pop()!;
 
     if (node.val <= low || node.val >= high) return false;
+
     if (node.left) stack.push([node.left, low, node.val]);
     if (node.right) stack.push([node.right, node.val, high]);
   }

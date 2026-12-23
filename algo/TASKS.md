@@ -9,13 +9,13 @@
 
 ## How this works
 
-- Each task gets a folder `algo/NNN_task_name/` containing:
+- Each task gets a folder `algo/general/NNN_task_name/` containing:
   - `README.md` — scenario, examples, constraints (same format as `frontend/faang_questions/001_semver_parser`)
   - `task_name.test.ts` — full jest test suite (base + edge cases)
   - `task_name.ts` — an exported stub with the right signature and a `// TODO: implement` body. No solution file.
 - **Workflow:** solve from the README + stub signature only — that's the interviewer's prompt. The test file is the grader, not the spec: open it only to validate.
 - Each README states a **Target** complexity (brute force should fail the large-input test) and one **Interviewer follow-up** to answer out loud after solving.
-- Run with `npx jest algo/NNN_task_name` (or `npm test`).
+- Run with `npx jest algo/general/NNN_task_name` (or `npm test`).
 - Every topic is ordered **Very Easy → Hard**. Do them in order inside a topic.
 - Difficulty: `VE` Very Easy · `E` Easy · `M` Medium · `H` Hard.
 - ⭐ = a question you were actually asked (Google / Netflix).

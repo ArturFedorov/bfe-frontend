@@ -18,11 +18,11 @@ Netflix confirmed: ONE 60-minute UI coding round. Everything below serves exactl
 
 | Task | Why |
 | --- | --- |
-| `algo/067_in_flight_dedupe` | request coalescing — the fetch-dedupe every app needs |
-| `algo/068_async_queue` | serial execution, failure isolation |
-| `algo/078_concurrency_pool` | bounded concurrency (repeat drill) |
-| `algo/077_retry_backoff` | backoff + retryable classification (repeat drill) |
-| `algo/073_dependency_task_runner` | capstone — topo sort + pool, your own interview story |
+| `algo/general/067_in_flight_dedupe` | request coalescing — the fetch-dedupe every app needs |
+| `algo/general/068_async_queue` | serial execution, failure isolation |
+| `algo/general/078_concurrency_pool` | bounded concurrency (repeat drill) |
+| `algo/general/077_retry_backoff` | backoff + retryable classification (repeat drill) |
+| `algo/general/073_dependency_task_runner` | capstone — topo sort + pool, your own interview story |
 
 **Rule:** 25-min timer per task. Narrate aloud, alone in the room — feels stupid, works. State the complexity *before* running tests.
 
@@ -57,18 +57,18 @@ UI features ARE trees (component trees, file explorers, nested menus), and POSA 
 
 | Task | Why |
 | --- | --- |
-| `algo/035_folder_sizes` | post-order aggregation — the file-explorer question |
-| `algo/038_common_container` | LCA of two selected elements — selection UIs |
-| `algo/016_search_highlight` ⭐ | your real Google question: tree walk + word window across node boundaries |
-| `algo/042_layout_clipboard` (if time) | serialize/deserialize a layout tree round-trip |
+| `algo/general/035_folder_sizes` | post-order aggregation — the file-explorer question |
+| `algo/general/038_common_container` | LCA of two selected elements — selection UIs |
+| `algo/general/016_search_highlight` ⭐ | your real Google question: tree walk + word window across node boundaries |
+| `algo/general/042_layout_clipboard` (if time) | serialize/deserialize a layout tree round-trip |
 
 **Graphs & dependencies (Day 5 evening):**
 
 | Task | Why |
 | --- | --- |
-| `algo/053_build_order_dfs` ⭐ | your real Netflix question: three-color DFS, no Kahn — non-negotiable redo |
-| `algo/056_spreadsheet_recalc` | recompute only affected cells — the internal-tools graph question |
-| `algo/044_router_reachability` ⭐ | build a graph from raw data, then BFS — the modeling step is the skill |
+| `algo/general/053_build_order_dfs` ⭐ | your real Netflix question: three-color DFS, no Kahn — non-negotiable redo |
+| `algo/general/056_spreadsheet_recalc` | recompute only affected cells — the internal-tools graph question |
+| `algo/general/044_router_reachability` ⭐ | build a graph from raw data, then BFS — the modeling step is the skill |
 
 **Alternatives speech to rehearse:** adjacency list vs matrix (and why UI graphs are always sparse); recursive DFS vs explicit stack (10k-deep trees overflow — say it before they ask); Kahn vs DFS-with-colors for dependency order; when a tree is really a graph (shared nodes, cycles from bad data — guard before recursing).
 
@@ -91,7 +91,7 @@ Watch the render counters drop live: `npm run dev:react`.
 
 Second 60-min mock, different prompt class (widget with polling + cache, or data table with sort/filter/selection).
 
-**Blank-file redos due this week:** `react/003`, `react/004`, `algo/004`.
+**Blank-file redos due this week:** `react/003`, `react/004`, `algo/general/004`.
 
 ## Day 7 (day before) — LIGHT · ~1.5h
 
@@ -105,11 +105,11 @@ The email describes a **staged composite prompt**: one widget, all four axes (st
 
 | Archetype (est.) | Repo tasks | Status |
 | --- | --- | --- |
-| **1. Typeahead/search engine** (~30%) | `react/024_partner_autocomplete` · `react/006_race_free_search` · `react/010_use_debounced_value` · `algo/067` dedupe · `algo/070` SWR cache · `algo/016` ⭐ highlight | algo parts ✓ solved; **react fusion tasks open** |
-| **2. Async tree engine** (~20%) | `algo/053` ⭐ build-order DFS · `algo/056` spreadsheet recalc · `algo/044` ⭐ router reachability · `algo/035` ✓ · `038` ✓ · `042` ✓ · `ui_components/003` nested checkboxes ✓ · `016` file explorer ✓ | statics ✓; **graph trio open** |
-| **3. Data-table engine** (~20%) | `react/019_paginated_table` · `react/038_row_selection_state` · `react/033_filter_reducer` · `react/044_derived_data_memo` · `algo/005` ✓ grouping · `ui_components/028` ✓ | **all four react tasks open** |
-| **4. Scheduler / API cache** (~15%) | `algo/068–071` ✓ · `077–078` ✓ · `079_token_bucket` · `080_request_batcher` · `073` capstone · `react/021_retry_panel` · `react/022_polling_status_widget` | core ✓; 073/079/080 + react pair open |
-| **5. Other** (~15%) — undo/redo store, notification center | `algo/004` ✓ · `react/016_use_undo_state` · `react/035_undo_redo_reducer` | mixed |
+| **1. Typeahead/search engine** (~30%) | `react/024_partner_autocomplete` · `react/006_race_free_search` · `react/010_use_debounced_value` · `algo/general/067` dedupe · `algo/general/070` SWR cache · `algo/general/016` ⭐ highlight | algo parts ✓ solved; **react fusion tasks open** |
+| **2. Async tree engine** (~20%) | `algo/general/053` ⭐ build-order DFS · `algo/general/056` spreadsheet recalc · `algo/general/044` ⭐ router reachability · `algo/general/035` ✓ · `038` ✓ · `042` ✓ · `ui_components/003` nested checkboxes ✓ · `016` file explorer ✓ | statics ✓; **graph trio open** |
+| **3. Data-table engine** (~20%) | `react/019_paginated_table` · `react/038_row_selection_state` · `react/033_filter_reducer` · `react/044_derived_data_memo` · `algo/general/005` ✓ grouping · `ui_components/028` ✓ | **all four react tasks open** |
+| **4. Scheduler / API cache** (~15%) | `algo/general/068–071` ✓ · `077–078` ✓ · `079_token_bucket` · `080_request_batcher` · `073` capstone · `react/021_retry_panel` · `react/022_polling_status_widget` | core ✓; 073/079/080 + react pair open |
+| **5. Other** (~15%) — undo/redo store, notification center | `algo/general/004` ✓ · `react/016_use_undo_state` · `react/035_undo_redo_reducer` | mixed |
 
 **Coverage gap the repo doesn't close:** no single task *fuses* three mechanisms into one staged artifact (e.g., typeahead = debounce + dedupe + cache + cancel grown over 4 stages). That fusion under staged requirements is the closest simulation of the actual round — get it via a generated composite task or a live mock.
 

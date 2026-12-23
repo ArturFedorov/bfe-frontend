@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AbortError } from '../../../../algo/072_cancellable_pipeline/solution';
+import { AbortError } from '../../../../algo/general/072_cancellable_pipeline/solution';
 
 export interface UseFetchState<T> {
   data: T | null;

@@ -5,20 +5,19 @@ export function getHint(secret: string, guess: string): string {
   let cows = 0;
 
   for (let i = 0; i < secret.length; i++) {
-    if (secret[i] === guess[i]) {
-      bulls++;
-    } else {
-      counts[Number(secret[i])]++;
-    }
-  }
+    const s = secret.charCodeAt(i) - '0'.charCodeAt(0);
+    const g = guess.charCodeAt(i) - '0'.charCodeAt(0);
 
-  for (let i = 0; i < guess.length; i++) {
-    if (secret[i] === guess[i]) continue;
-    const digit = Number(guess[i]);
-    if (counts[digit] > 0) {
-      cows++;
-      counts[digit]--;
+    if (s === g) {
+      bulls++;
+      continue;
     }
+
+    if (counts[s] < 0) cows++;
+    if (counts[g] > 0) cows++;
+
+    counts[s]++;
+    counts[g]--;
   }
 
   return `${bulls}A${cows}B`;

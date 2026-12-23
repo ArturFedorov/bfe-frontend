@@ -6,6 +6,7 @@ export function reverseKGroup(
   k: number,
 ): ListNode | null {
   let count = 0;
+
   for (let node = head; node !== null; node = node.next) {
     count++;
   }
@@ -18,16 +19,16 @@ export function reverseKGroup(
   let prev: ListNode = dummy;
 
   for (let i = 0; i < blocks; i++) {
-    const curr = prev.next!;
+    const current = prev.next!;
 
     for (let j = 1; j < k; j++) {
-      const next = curr.next!;
-      curr.next = next.next!;
-      next.next = prev.next!;
+      const next = current.next!;
+      current.next = next.next;
+      next.next = prev.next;
       prev.next = next;
     }
 
-    prev = curr;
+    prev = current;
   }
 
   return dummy.next;

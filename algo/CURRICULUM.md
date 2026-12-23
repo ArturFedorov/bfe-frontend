@@ -4,10 +4,10 @@
 the code; Google: one Medium/Hard with follow-ups in about 45 minutes, written in a doc) by
 recognising the pattern fast, writing a correct first draft, and proving it by hand.
 
-**Material:** `algo/001–090` (scenario-framed classics, see `TASKS.md`), `algo/meta/001–047`
+**Material:** `algo/general/001–090` (scenario-framed classics, see `TASKS.md`), `algo/meta/001–047`
 (LeetCode-framed Meta favourites) and `algo/google/001–053` (Google favourites not covered by the
 other two). Every folder has `README.md`, a stub, a test suite and a
-`solution.ts`. Run one task with `npx jest algo/<folder>`.
+`solution.ts`. Run one task with `npx jest algo/<group>/<folder>`, e.g. `npx jest algo/general/058`.
 
 This plan has five parts: **how to solve one problem**, **how to recognise the pattern**, **the
 templates to know cold**, **how to learn so it sticks**, and **the order to work in**.
@@ -43,23 +43,23 @@ duplicates, negative numbers, and that you return in every branch.
 
 | If the problem says… | Think | Practise on |
 | --- | --- | --- |
-| Sorted array, find a pair or triple | Two pointers from both ends | algo 019, 023; meta 001 |
-| Contiguous subarray or substring, "longest/shortest with condition" | Sliding window (grow right, shrink left) | algo 012–015; meta 016 |
+| Sorted array, find a pair or triple | Two pointers from both ends | general 019, 023; meta 001 |
+| Contiguous subarray or substring, "longest/shortest with condition" | Sliding window (grow right, shrink left) | general 012–015; meta 016 |
 | Subarray **sum** equals or divisible by k, negatives allowed | Prefix sum + hash map of seen sums | meta 011, 012 |
 | Many range queries, or weighted random | Prefix sums (+ binary search) | meta 013 |
 | Sorted, or "minimum value that works" / monotonic yes-no | Binary search (on index or on the answer) | meta 019–022; google 019–021 |
 | "k largest / k closest / k most frequent", merge k sorted | Heap of size k, or quickselect | meta 023–026; google 024–027 |
 | Running median, "middle of a stream" | Two heaps (max-heap low half, min-heap high half) | google 029 |
-| Matching brackets, nested structure, undo, "previous smaller/greater" | Stack, monotonic stack | algo 058, 060, 063, 064; meta 002, 003 |
-| Max or min over a moving window | Monotonic deque | algo 065 |
-| Intervals, meetings, overlaps | Sort by start, then sweep | algo 024–031 |
-| Tree: depth, path, subtree property | DFS returning a value from children | algo 032–041; meta 033, 037 |
-| Tree: by level, by column, closest to root | BFS with a queue | algo 034, 039; meta 030 |
+| Matching brackets, nested structure, undo, "previous smaller/greater" | Stack, monotonic stack | general 058, 060, 063, 064; meta 002, 003 |
+| Max or min over a moving window | Monotonic deque | general 065 |
+| Intervals, meetings, overlaps | Sort by start, then sweep | general 024–031 |
+| Tree: depth, path, subtree property | DFS returning a value from children | general 032–041; meta 033, 037 |
+| Tree: by level, by column, closest to root | BFS with a queue | general 034, 039; meta 030 |
 | BST | Use the order: in-order is sorted, prune by range | meta 032, 034, 036 |
-| Grid, islands, flood fill | DFS/BFS on implicit graph, mark visited | algo 045; meta 041 |
-| Shortest path, unweighted | BFS (level = distance) | algo 046, 050; meta 038; google 014 |
+| Grid, islands, flood fill | DFS/BFS on implicit graph, mark visited | general 045; meta 041 |
+| Shortest path, unweighted | BFS (level = distance) | general 046, 050; meta 038; google 014 |
 | Shortest path with **weights** | Dijkstra (min-heap of `[dist, node]`, skip stale entries) | google 018 |
-| Dependencies, prerequisites, ordering | Topological sort (Kahn or DFS colours) | algo 051–057; google 015 |
+| Dependencies, prerequisites, ordering | Topological sort (Kahn or DFS colours) | general 051–057; google 015 |
 | Groups that merge, "connected" equivalence, "which edge makes a cycle" | Union-find | meta 040; google 017 |
 | Ratios or conversions between variables | Weighted graph, DFS/BFS multiplying edges | google 016 |
 | Copy a structure with pointers | Map from old node to new node | meta 027, 039 |
@@ -71,7 +71,7 @@ duplicates, negative numbers, and that you return in every branch.
 | Two strings with `.` `*` `?` | 2-D string DP `dp[i][j]` | google 051, 052 |
 | "Burst / merge / split a range" | Interval DP over lengths | google 053 |
 | Non-overlapping jobs for max profit | Sort by end + binary search + DP | google 050 |
-| Design a class with O(1) operations | Map + array, or Map + linked list | algo 089; meta 017; google 028 |
+| Design a class with O(1) operations | Map + array, or Map + linked list | general 089; meta 017; google 028 |
 | Versioned values ("value at snapshot k") | Per-key history + binary search | google 031 |
 
 ---
@@ -274,25 +274,25 @@ The repo tasks use scenario names; the LeetCode column says which classic each o
 
 | Topic | Task | LeetCode | Difficulty | Pattern |
 | --- | --- | --- | --- | --- |
-| Stacks | algo 058 bracket validator | 20 | Easy | Stack |
-| Stacks | algo 060 path normalizer | 71 | Medium | Stack of segments |
-| Stacks | algo 063 build speed watch | 739 | Medium | Monotonic stack |
-| Stacks | algo 064 formula calculator | 227 | Medium | Stack / recursive descent |
-| Two pointers | algo 019 gift card pair | 167 | Medium | Converging pointers |
-| Two pointers | algo 023 capacity triplet | 15 | Medium | Sort + pinned pointer |
-| Two pointers | algo 022 calendar intersection | 986 | Medium | Two pointers over intervals |
-| Sliding window | algo 012 longest unique run | 3 | Medium | Variable window + set |
-| Sliding window | algo 015 min coverage window | 76 | Hard | Need/have counts |
-| Sliding window | algo 065 sliding max latency | 239 | Hard | Monotonic deque |
-| Intervals | algo 026 merge busy slots | 56 | Medium | Sort + sweep |
-| Intervals | algo 029 min rooms | 253 | Medium | Sweep line or heap |
-| Trees | algo 034 level snapshot | 102 | Medium | BFS by level |
-| Trees | algo 039 minimap view | 199 | Medium | BFS, last node per level |
-| Trees | algo 040 component diameter | 543 | Easy | Height + global best |
-| Trees | algo 038 common container | 236 | Medium | Return found nodes up |
-| Graphs | algo 045 rack outage clusters | 200 | Medium | Grid DFS/BFS |
-| Graphs | algo 052 build order (Kahn) | 207 | Medium | Topological sort |
-| Design | algo 089 LRU query cache | 146 | Medium | Map in insertion order |
+| Stacks | general 058 bracket validator | 20 | Easy | Stack |
+| Stacks | general 060 path normalizer | 71 | Medium | Stack of segments |
+| Stacks | general 063 build speed watch | 739 | Medium | Monotonic stack |
+| Stacks | general 064 formula calculator | 227 | Medium | Stack / recursive descent |
+| Two pointers | general 019 gift card pair | 167 | Medium | Converging pointers |
+| Two pointers | general 023 capacity triplet | 15 | Medium | Sort + pinned pointer |
+| Two pointers | general 022 calendar intersection | 986 | Medium | Two pointers over intervals |
+| Sliding window | general 012 longest unique run | 3 | Medium | Variable window + set |
+| Sliding window | general 015 min coverage window | 76 | Hard | Need/have counts |
+| Sliding window | general 065 sliding max latency | 239 | Hard | Monotonic deque |
+| Intervals | general 026 merge busy slots | 56 | Medium | Sort + sweep |
+| Intervals | general 029 min rooms | 253 | Medium | Sweep line or heap |
+| Trees | general 034 level snapshot | 102 | Medium | BFS by level |
+| Trees | general 039 minimap view | 199 | Medium | BFS, last node per level |
+| Trees | general 040 component diameter | 543 | Easy | Height + global best |
+| Trees | general 038 common container | 236 | Medium | Return found nodes up |
+| Graphs | general 045 rack outage clusters | 200 | Medium | Grid DFS/BFS |
+| Graphs | general 052 build order (Kahn) | 207 | Medium | Topological sort |
+| Design | general 089 LRU query cache | 146 | Medium | Map in insertion order |
 
 ### Stage B — Meta gaps (`algo/meta/`, Easy first within each topic)
 
@@ -348,7 +348,7 @@ The repo tasks use scenario names; the LeetCode column says which classic each o
 
 ### Stage B2 — Google gaps (`algo/google/`, Easy first within each topic)
 
-Google favourites that `algo/` and `algo/meta/` don't already cover (from `bfe-go/leetcode/GOOGLE.md`
+Google favourites that `algo/general/` and `algo/meta/` don't already cover (from `bfe-go/leetcode/GOOGLE.md`
 plus frequently reported extras). Google's coding round is usually one Medium/Hard with follow-ups,
 so expect more DP and harder variants than at Meta.
 
@@ -416,15 +416,15 @@ pattern in advance. Do them in order, then repeat with your own shuffles.
 | Pair | Problem 1 (seen pattern) | Problem 2 (different topic) |
 | --- | --- | --- |
 | 1 | meta 001 valid palindrome II | meta 011 subarray sum equals k |
-| 2 | algo 026 merge intervals | meta 039 clone graph |
+| 2 | general 026 merge intervals | meta 039 clone graph |
 | 3 | meta 002 min remove to make valid | meta 030 vertical order |
-| 4 | algo 038 lowest common ancestor | meta 023 kth largest |
+| 4 | general 038 lowest common ancestor | meta 023 kth largest |
 | 5 | meta 015 buildings ocean view | meta 038 shortest path in binary matrix |
 | 6 | meta 004 valid word abbreviation | meta 013 random pick with weight |
-| 7 | algo 039 right side view | meta 040 accounts merge |
+| 7 | general 039 right side view | meta 040 accounts merge |
 | 8 | meta 016 max consecutive ones III | meta 027 copy random list |
 | 9 | meta 022 search rotated array | meta 035 all nodes distance k |
-| 10 | algo 015 minimum window | meta 024 k closest points |
+| 10 | general 015 minimum window | meta 024 k closest points |
 | 11 (Google) | google 011 validate BST | google 046 coin change |
 | 12 (Google) | google 017 redundant connection | google 020 split array largest sum |
 | 13 (Google) | google 008 find all anagrams | google 018 network delay time |
@@ -450,8 +450,8 @@ Copy a row per attempt. Status: **C** clean, **H** hinted, **F** failed.
 
 | Date | Task | Status | Time | Mistake or insight |
 | --- | --- | --- | --- | --- |
-| 2026-11-27 | algo 058 bracket validator | C | | |
-| 2026-11-27 | algo 060 path normalizer | C | | |
+| 2026-11-27 | general 058 bracket validator | C | | |
+| 2026-11-27 | general 060 path normalizer | C | | |
 | 2026-11-27 | meta 001 valid palindrome II | H | | Helper loop never moved `l`/`r`, so it hung; every loop must advance on every path |
 | 2026-11-27 | meta 002 min remove to make valid | | | |
 | 2026-11-28 | meta 003 min add to make valid | | | |

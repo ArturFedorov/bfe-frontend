@@ -11,8 +11,8 @@ export function lowestCommonAncestor(
   let node = root;
 
   while (true) {
-    if (hi < node.val) node = node.left as TreeNode;
-    else if (lo > node.val) node = node.right as TreeNode;
+    if (hi < node.val) node = node.left!;
+    else if (lo > node.val) node = node.right!;
     else return node;
   }
 }
