@@ -1,5 +1,5 @@
 import { rangeSumBST } from './range_sum_bst';
-import { buildTree, TreeNode } from '../_shared/structures';
+import { buildTree, TreeNode } from '../../_shared/structures';
 
 /** Builds a height-balanced BST from sorted unique values. */
 function balancedBST(

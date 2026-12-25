@@ -1,4 +1,4 @@
-import { TreeNode } from '../_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 /** Maximum sum over all non-empty paths in the tree. */
 export function maxPathSum(root: TreeNode): number {

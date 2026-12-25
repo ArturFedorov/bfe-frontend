@@ -1,4 +1,4 @@
-import { TreeNode } from '../_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 /** Returns node values grouped by column (left to right), each column in BFS order. */
 export function verticalOrder(root: TreeNode | null): number[][] {

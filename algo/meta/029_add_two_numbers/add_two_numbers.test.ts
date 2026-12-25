@@ -1,5 +1,5 @@
 import { addTwoNumbers } from './add_two_numbers';
-import { buildList, listToArray } from '../_shared/structures';
+import { buildList, listToArray } from '../../_shared/structures';
 
 const add = (a: number[], b: number[]): number[] =>
   listToArray(addTwoNumbers(buildList(a), buildList(b)));

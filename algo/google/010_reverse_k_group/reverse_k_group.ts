@@ -1,4 +1,4 @@
-import { ListNode } from '../../meta/_shared/structures';
+import { ListNode } from '../../_shared/structures';
 
 /** Reverses the list k nodes at a time in place; a short tail stays as-is. */
 export function reverseKGroup(

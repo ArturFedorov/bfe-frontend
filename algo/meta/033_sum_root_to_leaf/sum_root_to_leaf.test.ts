@@ -1,4 +1,4 @@
-import { buildTree } from '../_shared/structures';
+import { buildTree } from '../../_shared/structures';
 import { sumNumbers } from './sum_root_to_leaf';
 
 describe('sumNumbers', () => {

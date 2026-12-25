@@ -1,4 +1,4 @@
-import { TreeNode } from '../_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 /** Values of all nodes exactly k edges from target (any order). */
 export function distanceK(

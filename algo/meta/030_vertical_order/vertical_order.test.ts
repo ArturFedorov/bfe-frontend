@@ -1,5 +1,5 @@
 import { verticalOrder } from './vertical_order';
-import { buildTree, TreeNode } from '../_shared/structures';
+import { buildTree, TreeNode } from '../../_shared/structures';
 
 describe('verticalOrder', () => {
   it('groups the classic example by column', () => {

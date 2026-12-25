@@ -1,5 +1,5 @@
-import { ListNode } from '../_shared/structures';
-import { Heap } from '../_shared/heap';
+import { ListNode } from '../../_shared/structures';
+import { Heap } from '../../_shared/heap';
 
 /** Merges k sorted linked lists into one sorted list and returns its head. */
 export function mergeKLists(lists: Array<ListNode | null>): ListNode | null {

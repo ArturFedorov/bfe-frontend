@@ -1,5 +1,5 @@
 import { mergeKLists } from './merge_k_sorted_lists';
-import { buildList, listToArray, ListNode } from '../_shared/structures';
+import { buildList, listToArray, ListNode } from '../../_shared/structures';
 
 const merge = (arrays: number[][]): number[] =>
   listToArray(mergeKLists(arrays.map(buildList)));

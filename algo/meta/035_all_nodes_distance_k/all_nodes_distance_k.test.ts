@@ -1,4 +1,4 @@
-import { TreeNode, buildTree, findNode } from '../_shared/structures';
+import { TreeNode, buildTree, findNode } from '../../_shared/structures';
 import { distanceK } from './all_nodes_distance_k';
 
 const sorted = (xs: number[]): number[] => [...xs].sort((a, b) => a - b);

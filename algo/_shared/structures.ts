@@ -1,5 +1,5 @@
 /**
- * Shared LeetCode-style data structures and builders for algo/meta tasks.
+ * Shared LeetCode-style data structures and builders for algo tasks.
  * Tests use the builders; stubs and solutions use the node classes.
  */
 

@@ -1,4 +1,4 @@
-import { TreeNode } from '../../meta/_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 const valOf = (node: TreeNode | null): number | null =>
   node ? node.val : null;

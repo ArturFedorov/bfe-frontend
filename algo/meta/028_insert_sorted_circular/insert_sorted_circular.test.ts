@@ -1,5 +1,5 @@
 import { insert } from './insert_sorted_circular';
-import { ListNode } from '../_shared/structures';
+import { ListNode } from '../../_shared/structures';
 
 /** Builds a circular list from `values` and returns the node at `headIndex`. */
 function buildCircular(values: number[], headIndex = 0): ListNode | null {

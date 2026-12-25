@@ -1,5 +1,5 @@
 import { flipEquiv } from './flip_equivalent_trees';
-import { buildTree, TreeNode } from '../../meta/_shared/structures';
+import { buildTree, TreeNode } from '../../_shared/structures';
 
 const mirror = (root: TreeNode | null): TreeNode | null => {
   // Iterative deep copy with every node flipped.

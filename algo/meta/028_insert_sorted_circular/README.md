@@ -17,7 +17,7 @@ If several positions are valid (for example, the value equals existing values,
 or all values are equal), any of them is acceptable. If the list is empty
 (`head` is `null`), create a single node that points to itself and return it.
 
-Nodes are `ListNode` from `../_shared/structures`; the last node's `next`
+Nodes are `ListNode` from `../../_shared/structures`; the last node's `next`
 points back to the first.
 
 ## Examples

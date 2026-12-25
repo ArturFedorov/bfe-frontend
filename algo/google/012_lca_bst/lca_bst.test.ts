@@ -1,5 +1,5 @@
 import { lowestCommonAncestor } from './lca_bst';
-import { buildTree, findNode, TreeNode } from '../../meta/_shared/structures';
+import { buildTree, findNode, TreeNode } from '../../_shared/structures';
 
 const node = (root: TreeNode | null, val: number): TreeNode => {
   const found = findNode(root, val);

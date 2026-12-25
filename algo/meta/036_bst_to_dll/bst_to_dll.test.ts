@@ -1,4 +1,4 @@
-import { TreeNode, buildTree } from '../_shared/structures';
+import { TreeNode, buildTree } from '../../_shared/structures';
 import { treeToDoublyList } from './bst_to_dll';
 
 /** Walk `steps` nodes from head via `dir`, returning the visited values. */

@@ -1,4 +1,4 @@
-import { TreeNode } from '../_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 /** Returns the sum of BST node values within the inclusive range [low, high]. */
 export function rangeSumBST(

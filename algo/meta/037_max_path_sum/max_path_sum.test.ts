@@ -1,4 +1,4 @@
-import { TreeNode, buildTree } from '../_shared/structures';
+import { TreeNode, buildTree } from '../../_shared/structures';
 import { maxPathSum } from './max_path_sum';
 
 const tree = (values: Array<number | null>): TreeNode =>

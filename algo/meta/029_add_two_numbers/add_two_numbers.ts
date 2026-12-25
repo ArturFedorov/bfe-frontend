@@ -1,4 +1,4 @@
-import { ListNode } from '../_shared/structures';
+import { ListNode } from '../../_shared/structures';
 
 /** Adds two non-negative integers stored as reversed digit lists. */
 export function addTwoNumbers(

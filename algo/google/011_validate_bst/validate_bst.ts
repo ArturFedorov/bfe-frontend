@@ -1,4 +1,4 @@
-import { TreeNode } from '../../meta/_shared/structures';
+import { TreeNode } from '../../_shared/structures';
 
 /** Returns true if the tree is a strict binary search tree. */
 export function isValidBST(root: TreeNode | null): boolean {

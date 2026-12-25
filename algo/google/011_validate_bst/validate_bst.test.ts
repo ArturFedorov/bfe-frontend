@@ -1,5 +1,5 @@
 import { isValidBST } from './validate_bst';
-import { buildTree, TreeNode } from '../../meta/_shared/structures';
+import { buildTree, TreeNode } from '../../_shared/structures';
 
 const MAX = 2 ** 31 - 1;
 const MIN = -(2 ** 31);

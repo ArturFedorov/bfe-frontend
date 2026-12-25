@@ -1,4 +1,4 @@
-import { ListNode } from '../_shared/structures';
+import { ListNode } from '../../_shared/structures';
 
 /** Minimal binary min-heap of list nodes keyed by `val`. */
 class NodeHeap {

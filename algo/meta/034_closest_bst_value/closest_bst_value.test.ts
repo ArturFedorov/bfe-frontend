@@ -1,4 +1,4 @@
-import { TreeNode, buildTree } from '../_shared/structures';
+import { TreeNode, buildTree } from '../../_shared/structures';
 import { closestValue } from './closest_bst_value';
 
 describe('closestValue', () => {

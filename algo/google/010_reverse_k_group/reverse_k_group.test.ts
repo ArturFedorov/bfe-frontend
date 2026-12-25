@@ -1,9 +1,5 @@
 import { reverseKGroup } from './reverse_k_group';
-import {
-  buildList,
-  listToArray,
-  ListNode,
-} from '../../meta/_shared/structures';
+import { buildList, listToArray, ListNode } from '../../_shared/structures';
 
 const run = (values: number[], k: number): number[] =>
   listToArray(reverseKGroup(buildList(values), k));
