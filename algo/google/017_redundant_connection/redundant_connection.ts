@@ -1,33 +1,29 @@
 class UnionFind {
-  private parent: number[];
-  private size: number[];
+  private parents: number[];
+  private sizes: number[];
 
   constructor(n: number) {
-    this.parent = Array.from({ length: n + 1 }, (_, i) => i);
-    this.size = new Array(n + 1).fill(1);
+    this.parents = Array.from({ length: n + 1 }, (_, i) => i);
+    this.sizes = new Array<number>(n).fill(1);
   }
 
-  find(x: number): number {
-    while (this.parent[x] !== x) {
-      this.parent[x] = this.parent[this.parent[x]];
-      x = this.parent[x];
+  find(i: number): number {
+    while (i !== this.parents[i]) {
+      this.parents[i] = this.parents[this.parents[i]];
+      i = this.parents[i];
     }
 
-    return x;
+    return i;
   }
 
   union(a: number, b: number): boolean {
-    let ra = this.find(a);
-    let rb = this.find(b);
+    let rootA = this.find(a);
+    let rootB = this.find(b);
 
-    if (ra == rb) return false;
-
-    if (this.size[ra] < this.size[rb]) {
-      [ra, rb] = [rb, ra];
-    }
-
-    this.parent[rb] = ra;
-    this.size[ra] += this.size[rb];
+    if (rootA === rootB) return false;
+    if (this.sizes[rootA] < this.sizes[rootB]) [rootA, rootB] = [rootB, rootA];
+    this.parents[rootB] = rootA;
+    this.sizes[rootA] += this.sizes[rootB];
     return true;
   }
 }
@@ -36,8 +32,9 @@ class UnionFind {
 export function findRedundantConnection(edges: number[][]): number[] {
   const uf = new UnionFind(edges.length);
   for (const edge of edges) {
-    if (!uf.union(edge[0], edge[1])) return edge;
+    if (!uf.union(edge[0], edge[1])) {
+      return edge;
+    }
   }
-
   return [];
 }

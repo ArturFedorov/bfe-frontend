@@ -5,10 +5,12 @@ export function findMin(nums: number[]): number {
 
   while (low < high) {
     const mid = Math.floor((low + high) / 2);
-
-    if (nums[mid] > nums[high]) low = mid + 1;
-    else high = mid;
+    if (nums[mid] > nums[high]) {
+      low = mid + 1;
+    } else {
+      high = mid;
+    }
   }
 
-  return nums[high];
+  return nums[low];
 }

@@ -1,13 +1,13 @@
 /** Returns a letter order consistent with the sorted alien word list, or '' if none exists. */
 export function alienOrder(words: string[]): string {
-  const inDegree = new Map<string, number>();
   const graph = new Map<string, Set<string>>();
+  const inDegree = new Map<string, number>();
 
   for (const word of words) {
     for (const ch of word) {
-      if (!inDegree.has(ch)) {
-        inDegree.set(ch, 0);
+      if (!graph.has(ch)) {
         graph.set(ch, new Set());
+        inDegree.set(ch, 0);
       }
     }
   }
@@ -15,15 +15,17 @@ export function alienOrder(words: string[]): string {
   for (let i = 0; i < words.length - 1; i++) {
     const a = words[i];
     const b = words[i + 1];
-
     const len = Math.min(a.length, b.length);
     let found = false;
 
     for (let j = 0; j < len; j++) {
       if (a[j] !== b[j]) {
-        if (!graph.get(a[j])!.has(b[j])) {
-          graph.get(a[j])!.add(b[j]);
-          inDegree.set(b[j], inDegree.get(b[j])! + 1);
+        const from = a[j];
+        const to = b[j];
+
+        if (!graph.get(from)!.has(to)) {
+          graph.get(from)!.add(to);
+          inDegree.set(to, inDegree.get(to)! + 1);
         }
 
         found = true;
@@ -35,7 +37,6 @@ export function alienOrder(words: string[]): string {
   }
 
   const queue: string[] = [];
-
   for (const [ch, deg] of inDegree) {
     if (deg === 0) queue.push(ch);
   }
@@ -44,6 +45,7 @@ export function alienOrder(words: string[]): string {
   for (let head = 0; head < queue.length; head++) {
     const ch = queue[head];
     result.push(ch);
+
     for (const next of graph.get(ch)!) {
       const deg = inDegree.get(next)! - 1;
       inDegree.set(next, deg);
@@ -51,5 +53,5 @@ export function alienOrder(words: string[]): string {
     }
   }
 
-  return result.length === inDegree.size ? result.join('') : '';
+  return result.length === graph.size ? result.join('') : '';
 }

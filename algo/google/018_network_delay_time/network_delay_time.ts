@@ -7,7 +7,6 @@ export function networkDelayTime(
   k: number,
 ): number {
   const graph = new Map<number, Array<[number, number]>>();
-
   for (const [u, v, w] of times) {
     if (!graph.has(u)) graph.set(u, []);
     graph.get(u)!.push([v, w]);
@@ -16,27 +15,31 @@ export function networkDelayTime(
   const dist = new Array(n + 1).fill(Infinity);
   dist[k] = 0;
 
-  const heap = new Heap<[number, number]>((a, b) => a[0] < b[0]);
+  const visited = new Set<number>();
+  const heap = new Heap<[number, number]>((x, y) => x[0] < y[0]);
+
   heap.push([0, k]);
 
   while (heap.size > 0) {
-    const [d, u] = heap.pop()!;
-    if (d > dist[u]) continue;
+    const [d, node] = heap.pop()!;
+    if (visited.has(node)) continue;
 
-    for (const [v, w] of graph.get(u) ?? []) {
-      if (d + w < dist[v]) {
-        dist[v] = d + w;
-        heap.push([dist[v], v]);
+    visited.add(node);
+
+    for (const [next, w] of graph.get(node) ?? []) {
+      if (d + w < dist[next]) {
+        dist[next] = d + w;
+        heap.push([dist[next], next]);
       }
     }
   }
 
-  let max = 0;
+  if (visited.size < n) return -1;
+  let latest = 0;
 
-  for (let i = 1; i <= n; i++) {
-    if (dist[i] === Infinity) return -1;
-    max = Math.max(max, dist[i]);
+  for (let node = 1; node <= n; node++) {
+    latest = Math.max(latest, dist[node]);
   }
 
-  return max;
+  return latest;
 }

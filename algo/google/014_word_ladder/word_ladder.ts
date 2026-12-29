@@ -13,20 +13,24 @@ export function ladderLength(
   const queue: Array<[string, number]> = [[beginWord, 1]];
 
   for (let head = 0; head < queue.length; head++) {
-    const [word, steps] = queue[head];
+    const [word, count] = queue[head];
+    const letters = word.split('');
 
-    if (word === endWord) return steps;
+    for (let i = 0; i < letters.length; i++) {
+      const original = letters[i];
 
-    for (let i = 0; i < word.length; i++) {
       for (const ch of ALPHABET) {
-        if (ch === word[i]) continue;
-
-        const next = word.slice(0, i) + ch + word.slice(i + 1);
-        if (words.has(next) && !seen.has(next)) {
-          seen.add(next);
-          queue.push([next, steps + 1]);
+        if (ch === original) continue;
+        letters[i] = ch;
+        const candidate = letters.join('');
+        if (words.has(candidate) && !seen.has(candidate)) {
+          if (candidate === endWord) return count + 1;
+          seen.add(candidate);
+          queue.push([candidate, count + 1]);
         }
       }
+
+      letters[i] = original;
     }
   }
 

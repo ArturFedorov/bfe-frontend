@@ -10,13 +10,13 @@ export function isNStraightHand(hand: number[], groupSize: number): boolean {
   const keys = [...count.keys()].sort((a, b) => a - b);
 
   for (const start of keys) {
-    while (count.get(start)! > 0) {
-      for (let j = 0; j < groupSize; j++) {
-        const card = start + j;
-        const left = count.get(card) ?? 0;
-        if (left === 0) return false;
-        count.set(card, left - 1);
-      }
+    const c = count.get(start)!;
+    if (c === 0) continue;
+
+    for (let v = start; v < start + groupSize; v++) {
+      const have = count.get(v) ?? 0;
+      if (have < c) return false;
+      count.set(v, have - c);
     }
   }
 
