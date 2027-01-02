@@ -1,34 +1,24 @@
-/** Returns [first, last] index of `target` in sorted `nums`, or [-1, -1]. */
-export function searchRange(nums: number[], target: number): [number, number] {
-  if (nums.length === 0) return [-1, -1];
-
+function lowerBound(nums: number[], x: number): number {
   let low = 0;
-  let high = nums.length - 1;
+  let hi = nums.length;
 
-  while (low < high) {
-    const mid = Math.floor((low + high) / 2);
-    if (nums[mid] < target) {
+  while (low < hi) {
+    const mid = Math.floor((low + hi) / 2);
+    if (nums[mid] < x) {
       low = mid + 1;
     } else {
-      high = mid;
+      hi = mid;
     }
   }
 
-  if (nums[low] !== target) return [-1, -1];
+  return low;
+}
 
-  const first = low;
+/** Returns [first, last] index of `target` in sorted `nums`, or [-1, -1]. */
+export function searchRange(nums: number[], target: number): [number, number] {
+  const first = lowerBound(nums, target);
 
-  high = nums.length - 1;
+  if (first === nums.length || nums[first] !== target) return [-1, -1];
 
-  while (low < high) {
-    const mid = Math.ceil((low + high) / 2);
-
-    if (nums[mid] > target) {
-      high = mid - 1;
-    } else {
-      low = mid;
-    }
-  }
-
-  return [first, low];
+  return [first, lowerBound(nums, target + 1) - 1];
 }

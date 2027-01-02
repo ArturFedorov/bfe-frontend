@@ -4,30 +4,29 @@ import { TreeNode } from '../../_shared/structures';
 export function verticalOrder(root: TreeNode | null): number[][] {
   if (!root) return [];
 
-  const cols = new Map<number, number[]>();
-  let min = 0;
-  let max = 0;
+  const columns = new Map<number, number[]>();
+  const queue: Array<[TreeNode, number]> = [[root, 0]];
 
-  const queue: [TreeNode, number][] = [[root, 0]];
+  let minCol = 0;
+  let maxCol = 0;
 
-  for (let i = 0; i < queue.length; i++) {
-    const [node, col] = queue[i];
+  for (let head = 0; head < queue.length; head++) {
+    const [node, col] = queue[head];
 
-    if (!cols.has(col)) cols.set(col, []);
-    cols.get(col)!.push(node.val);
+    if (!columns.has(col)) columns.set(col, []);
+    columns.get(col)!.push(node.val);
 
-    min = Math.min(min, col);
-    max = Math.max(max, col);
+    minCol = Math.min(minCol, col);
+    maxCol = Math.max(maxCol, col);
 
     if (node.left) queue.push([node.left, col - 1]);
     if (node.right) queue.push([node.right, col + 1]);
   }
 
-  const res: number[][] = [];
-
-  for (let c = min; c <= max; c++) {
-    res.push(cols.get(c)!);
+  const result: number[][] = [];
+  for (let col = minCol; col <= maxCol; col++) {
+    result.push(columns.get(col)!);
   }
 
-  return res;
+  return result;
 }
